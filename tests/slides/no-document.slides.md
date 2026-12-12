@@ -7,8 +7,9 @@ author:
 date: today
 project: false
 audience: WG21
+number-srefs: false
 ---
 
 # Slide
 
-Content.
+See [basic.life]{.sref} without its section number.

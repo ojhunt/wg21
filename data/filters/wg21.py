@@ -334,7 +334,7 @@ def sref(elem, doc):
         return link
 
     result = pf.Span()
-    if doc.get_metadata('number-srefs') and 'unnumbered' not in elem.classes:
+    if doc.get_metadata('number-srefs', True) and 'unnumbered' not in elem.classes:
         result.content.append(pf.Str(number))
         result.content.append(pf.Space())
 

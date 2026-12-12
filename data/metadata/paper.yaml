@@ -26,8 +26,6 @@ uccolor: '898887'
 addcolor: '006e28'
 rmcolor: 'bf0303'
 
-number-srefs: true
-
 header-includes:
   - |
     ```{=latex}
