@@ -225,7 +225,7 @@ Various compositions in compact list:
 \begin{itemize}
 \tightlist
 \item
-  \st{{\mbox{\VERB|\NormalTok{A}\OperatorTok{\textless{}}\NormalTok{B}\OperatorTok{\textless{}}\NormalTok{T}\OperatorTok{\textgreater{}\textgreater{}}|}}}
+  \sout{{\mbox{\VERB|\NormalTok{A}\OperatorTok{\textless{}}\NormalTok{B}\OperatorTok{\textless{}}\NormalTok{T}\OperatorTok{\textgreater{}\textgreater{}}|}}}
 \item
   \VERB|\NormalTok{compare\_3way}|
 \item
@@ -239,21 +239,21 @@ Various compositions in compact list:
 \item
   \VERB|\NormalTok{x @ y}|
 \item
-  \st{{\mbox{\VERB|\NormalTok{x }\OperatorTok{\&}\NormalTok{ y}|}}}
+  \sout{{\mbox{\VERB|\NormalTok{x }\OperatorTok{\&}\NormalTok{ y}|}}}
 \item
   \textbf{foo \VERB|\KeywordTok{constexpr}| bar}
 \item
   \emph{foo \VERB|\KeywordTok{constexpr}| bar}
 \item
-  \st{foo {\mbox{\VERB|\KeywordTok{constexpr}|}} bar}
+  \sout{foo {\mbox{\VERB|\KeywordTok{constexpr}|}} bar}
 \item
   {{\color[HTML]{006e28}\uline{\VERB|\NormalTok{hello world}|}}}
 \item
   \VERB|\NormalTok{{{\color[HTML]{006e28}\uline{hello\textless{}T\textgreater{}}}}}|
 \item
-  \st{\emph{{\mbox{\VERB|\NormalTok{hello world}|}}}}
+  \sout{\emph{{\mbox{\VERB|\NormalTok{hello world}|}}}}
 \item
-  \st{{\mbox{\VERB|\NormalTok{hello world}|}}}
+  \sout{{\mbox{\VERB|\NormalTok{hello world}|}}}
 \item
   \VERB|\KeywordTok{namespace}\NormalTok{ \emph{unspecified} }\OperatorTok{\{} \KeywordTok{struct}\NormalTok{ sender\_base }\OperatorTok{\{\};} \OperatorTok{\}}|
 \item

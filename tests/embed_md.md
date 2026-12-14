@@ -71,3 +71,11 @@ struct $Template$ {
 
 auto interp = $Template${get_result()};
 ```
+
+## Strikeout in Code
+
+``// @~~`foo<int>`~~@``{.cpp}
+
+```cpp
+// @~~`foo<int>`~~@
+```

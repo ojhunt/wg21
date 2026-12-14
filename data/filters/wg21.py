@@ -282,10 +282,19 @@ def soul(elem, doc):
     # kind of early termination, because it turns out `soul` elements don't nest
     # at all: <https://github.com/jgm/pandoc/issues/11692>, so the cases that
     # would be inefficient end up being ill-formed anyway.
-    elem.walk(lambda e, _:
-        pf.Span(pf.RawInline(r'\mbox{', 'latex'), e, pf.RawInline('}', 'latex'))
-        if isinstance(e, pf.Code)
-        else None)
+    has_code = False
+    def protect_code(e, _):
+        nonlocal has_code
+        if isinstance(e, pf.Code):
+            has_code = True
+            return pf.Span(
+                pf.RawInline(r'\mbox{', 'latex'), e, pf.RawInline('}', 'latex'))
+    elem.walk(protect_code)
+
+    # Inline code still breaks \st inside \mbox; use \sout like .rm.
+    if isinstance(elem, pf.Strikeout) and has_code:
+        return [pf.RawInline(r'\sout{', 'latex'), *elem.content,
+                pf.RawInline('}', 'latex')]
 
 def sref(elem, doc):
     if not (isinstance(elem, (pf.Link, pf.Span)) and 'sref' in elem.classes):
@@ -1046,7 +1055,7 @@ class CodeElems:
             # -smart to avoid things like ... to get transformed into \dots
             for plain in convert_fragments(
                     batch, f"{doc.get_metadata('from')}-raw_html-smart"):
-                for f in formatting:
+                for f in [soul, *formatting]:
                     plain = plain.walk(f, doc)
                 plain.walk(nested_code, doc)
                 blocks.append(plain)

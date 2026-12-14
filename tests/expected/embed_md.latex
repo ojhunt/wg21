@@ -285,4 +285,15 @@ Underscore\hyperref[emphasis-with-a-leading-underscore]{}}{Emphasis with a Leadi
 \end{Highlighting}
 \end{Shaded}
 
+\subsection{\texorpdfstring{Strikeout in
+Code\hyperref[strikeout-in-code]{}}{Strikeout in Code}}\label{strikeout-in-code}
+
+\VERB|\CommentTok{// \sout{{\mbox{\VERB|\NormalTok{foo}\OperatorTok{\textless{}}\DataTypeTok{int}\OperatorTok{\textgreater{}}|}}}}|
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// \sout{{\mbox{\VERB|\NormalTok{foo}\OperatorTok{\textless{}}\DataTypeTok{int}\OperatorTok{\textgreater{}}|}}}}
+\end{Highlighting}
+\end{Shaded}
+
 \end{document}
