@@ -39,6 +39,12 @@ $endif$
 $fonts.latex()$
 $font-settings.latex()$
 $common.latex()$
+$if(block-headings)$
+% Keep the class's formatting, replacing run-in spacing with block spacing.
+\usepackage{etoolbox}
+\patchcmd{\oldparagraph}{-1em}{1.5ex plus .2ex}{\let\paragraph\oldparagraph}{}
+\patchcmd{\oldsubparagraph}{-1em}{1.5ex plus .2ex}{\let\subparagraph\oldsubparagraph}{}
+$endif$
 $for(header-includes)$
 $header-includes$
 $endfor$
