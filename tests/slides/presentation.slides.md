@@ -29,9 +29,12 @@ This wording is added.
 Replace [old](new){.sub}. See [basic.scope], [basic.life]{.sref}, and
 [@P2688R5]{.title}.
 
+A forward local reference: [test.new.section] or [test.new.section]{.sref}.
+
 ```{.cpp numberLines="1|2" startFrom=7}
 match ($value$) {}
 return;
+// See @[test.new.section]{.sref}@.
 ```
 
 ```{.javascript numberLines="1-2|3"}
@@ -104,3 +107,7 @@ the right.
 ## [[basic.life]{.sref}]{.add} {-}
 
 References wrapped in `.add` retain their underline and right-aligned tags.
+
+## test.new.section {.sdef num=7.7 title="New section"}
+
+Ordinary references such as [test.new.section]{.sref} link to this slide.

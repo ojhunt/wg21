@@ -262,6 +262,10 @@ Examples:
 \href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}} \\
 \VERB|\NormalTok{[basic.life]\{.sref\}/1}| & {6.8.4 Lifetime
 \href{https://eel.is/c++draft/basic.life\#1}{{[}basic.life{]}/1}} \\
+\VERB|\NormalTok{[test.new.section]}| &
+\hyperref[test.new.section]{{[}test.new.section{]}} \\
+\VERB|\NormalTok{[test.new.section]\{.sref\}}| & {7.7 New section
+\hyperref[test.new.section]{{[}test.new.section{]}}} \\
 \end{longtable}
 }
 
@@ -291,6 +295,12 @@ Also supported:
 \section{\texorpdfstring{Stable Names in
 Headings\hyperref[stable-names-in-headings]{}}{Stable Names in Headings}}\label{stable-names-in-headings}
 
+Forward references such as
+\hyperref[test.new.section]{{[}test.new.section{]}}, {7.7 New section
+\hyperref[test.new.section]{{[}test.new.section{]}}}, and
+\hyperref[local-additive-section]{{[}expr.add{]}} resolve to
+declarations later in the document.
+
 \subsection{\texorpdfstring{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}\hyperref[basic.life]{}}{{[}basic.life{]}}}\label{basic.life}
 
 Implicit stable name links stay inline outside wording.
@@ -311,6 +321,38 @@ title on the left.
 
 References within a longer heading also put their tags on the right.
 
+\subsection*{\texorpdfstring{7.7 New section\headingtag{\hyperref[test.new.section]{{[}test.new.section{]}}}\hyperref[local-reference-heading]{}}{7.7 New section}}\label{local-reference-heading}
+\addcontentsline{toc}{subsection}{7.7 New section\headingtag{\hyperref[test.new.section]{{[}test.new.section{]}}}{}}
+
+The reference links to the definition below and puts its tag on the
+right.
+
+\subsection*{\texorpdfstring{7.7 New section\headingtag{{[}test.new.section{]}}\hyperref[test.new.section]{}}{7.7 New section}}\label{test.new.section}
+\addcontentsline{toc}{subsection}{7.7 New section\headingtag{{[}test.new.section{]}}{}}
+
+Inline references such as
+\hyperref[test.new.section]{{[}test.new.section{]}} and {7.7 New section
+\hyperref[test.new.section]{{[}test.new.section{]}}} link to this
+heading. The same title appears without a number in {New section
+\hyperref[test.new.section]{{[}test.new.section{]}}}.
+
+An explicit link works too:
+\hyperref[test.new.section]{{[}test.new.section{]}}. Escaped brackets
+stay literal: {[}test.new.section{]}. A custom destination stays
+unchanged: \href{https://example.com/custom}{test.new.section}.
+
+Inline code can link to a custom heading ID:
+\VERB|\CommentTok{// See {7.8 Nested section \hyperref[\detokenize{nested-section}]{{[}test.new.nested{]}}}.}|.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// See {7.7 New section \hyperref[\detokenize{test.new.section}]{{[}test.new.section{]}}}.}
+\CommentTok{// See {7.8 Nested section \hyperref[\detokenize{nested-section}]{{[}test.new.nested{]}}}.}
+\end{Highlighting}
+\end{Shaded}
+
+An unmatched reference such as {[}test.new.secton{]} produces a warning.
+
 \subsection*{\texorpdfstring{\href{https://eel.is/c++draft/basic.scope}{{[}basic.scope{]}}\hyperref[basic.scope]{}}{{[}basic.scope{]}}}\label{basic.scope}
 
 Implicit stable name links stay inline, even in wording headings. Inline
@@ -328,7 +370,31 @@ numbering and keeps the tag on the right.
 \subsubsection*{\texorpdfstring{{{\color[HTML]{006e28}\uline{6.8.4 Lifetime\headingtag{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}}}}}\hyperref[basic.life-2]{}}{6.8.4 Lifetime}}\label{basic.life-2}
 
 References wrapped in \VERB|\NormalTok{.add}| retain their underline and
-right-aligned tags.}
+right-aligned tags.
+
+\subsubsection*{\texorpdfstring{7.8 Nested section\headingtag{{[}test.new.nested{]}}\hyperref[nested-section]{}}{7.8 Nested section}}\label{nested-section}
+
+Local references such as
+\hyperref[nested-section]{{[}test.new.nested{]}} and {7.8 Nested section
+\hyperref[nested-section]{{[}test.new.nested{]}}} respect the heading's
+explicit identifier, including in nested wording content and inline
+formatting.}
+
+\subsection*{\texorpdfstring{7.x Custom heading\headingtag{{[}expr.add{]}}\hyperref[local-additive-section]{}}{7.x Custom heading}}\label{local-additive-section}
+
+Declarations stay local even when their names exist in the working
+draft. Both explicit {7.x Custom heading
+\hyperref[local-additive-section]{{[}expr.add{]}}} and implicit
+\hyperref[local-additive-section]{{[}expr.add{]}} references link here.
+
+\subsection*{\texorpdfstring{7.9 First declaration\headingtag{{[}test.duplicate{]}}\hyperref[test.duplicate]{}}{7.9 First declaration}}\label{test.duplicate}
+
+\subsection*{\texorpdfstring{7.10 Second declaration\headingtag{{[}test.duplicate{]}}\hyperref[test.duplicate-1]{}}{7.10 Second declaration}}\label{test.duplicate-1}
+
+Duplicate declarations warn. References such as
+\hyperref[test.duplicate]{{[}test.duplicate{]}} and
+{7.9 First declaration \hyperref[test.duplicate]{{[}test.duplicate{]}}}
+use the first declaration.
 
 \subsection*{\texorpdfstring{7 Expressions\headingtag{\href{https://eel.is/c++draft/expr}{{[}expr{]}}}\hyperref[expr]{}}{7 Expressions}}\label{expr}
 \addcontentsline{toc}{subsection}{7 Expressions\headingtag{\href{https://eel.is/c++draft/expr}{{[}expr{]}}}{}}
@@ -343,6 +409,11 @@ right-aligned tags.}
 
 \subparagraph*{\texorpdfstring{6.8.4 Lifetime\headingtag{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}}\hyperref[basic.life-3]{}}{6.8.4 Lifetime}}\label{basic.life-3}
 \addcontentsline{toc}{subparagraph}{6.8.4 Lifetime\headingtag{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}}{}}
+
+\subparagraph*{\texorpdfstring{7.5.1.1 Additional grammar\headingtag{{[}test.new.grammar{]}}\hyperref[test.new.grammar]{}}{7.5.1.1 Additional grammar}}\label{test.new.grammar}
+\addcontentsline{toc}{subparagraph}{7.5.1.1 Additional grammar\headingtag{{[}test.new.grammar{]}}{}}
+
+\subparagraph*{\texorpdfstring{{{\color[HTML]{006e28}\uline{7.5.1.1 Additional grammar\headingtag{\hyperref[test.new.grammar]{{[}test.new.grammar{]}}}}}}\hyperref[test.new.grammar-1]{}}{7.5.1.1 Additional grammar}}\label{test.new.grammar-1}
 
 Explicit stable name tags align at the right edge, including fourth- and
 fifth-level headings. The table of contents omits these tags.

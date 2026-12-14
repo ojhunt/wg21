@@ -1582,6 +1582,28 @@ heading numbering:
 ```
 :::
 
+### Local Stable Name Definitions
+
+Sometimes you may be proposing to introduce a new stable name. To do this,
+put a class `.sdef` on a heading whose plain, unbracketed heading text is the
+stable name. Both `num=` and `title=` are required and must be nonempty:
+
+::: render
+```
+## expr.match {- .sdef num=7.7 title="Pattern matching"}
+
+See [expr.match] or [expr.match]{.sref}.
+```
+:::
+
+Definitions get the same heading layout as references: number and title on
+the left, bracketed stable name on the right. Use a placeholder such as
+`num=7.x`{.default} when the exact section number is not yet decided.
+
+References to an `.sdef` link to that heading within the document. If the name
+also exists in the working draft, the local definition takes precedence over
+the external link to the working draft.
+
 ### Paragraph Link
 
 A suffix `/pnum`{.default} can be added to link to a specific paragraph number,

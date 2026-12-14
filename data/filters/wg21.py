@@ -241,6 +241,13 @@ def slide_title_box(doc):
 def prepare(doc):
     process_subs(doc, doc.get_metadata('from'))
 
+    # Heading definitions replace these entries before references are resolved.
+    with Path(doc.get_metadata('data-dir'), 'srefs.json').open() as f:
+        srefs.update({
+            name: (number, title, f'https://eel.is/c++draft/{name}')
+            for name, (number, title) in json.load(f).items()
+        })
+
     if 'title' in doc.metadata:
         title = pf.convert_text(
             pf.Plain(*doc.metadata['title'].content),
@@ -296,17 +303,19 @@ def soul(elem, doc):
         return [pf.RawInline(r'\sout{', 'latex'), *elem.content,
                 pf.RawInline('}', 'latex')]
 
-def sref(elem, doc):
-    if not (isinstance(elem, (pf.Link, pf.Span)) and 'sref' in elem.classes):
+def stable_name(elem, doc):
+    if not isinstance(elem, (pf.Link, pf.Span)):
         return None
 
-    if not srefs:
-        with Path(doc.get_metadata('data-dir'), 'srefs.json').open() as f:
-            srefs.update(json.load(f))
-
-    target = pf.stringify(elem)
     # Support paragraph numbers (deprecated): e.g. [basic.scope.scope#2.1]{.sref}
-    name, _, pnum = target.partition('#')
+    name, _, pnum = pf.stringify(elem).partition('#')
+    info = srefs.get(name)
+    # Pandoc creates unannotated links for plain stable name headings.
+    if not ('sref' in elem.classes or 'sdef' in elem.classes):
+        if not (isinstance(elem, pf.Link) and not pnum and info and
+                elem.url.startswith('#') and elem.url == info[2]):
+            return None
+
     # Support paragraph numbers as a suffix: e.g. [basic.scope.scope]/2.1
     # If the paragraph number is specified via #, it takes precedence over
     # the suffix. e.g. [basic.life#1]{.sref}/2, the /2 is left as plain text.
@@ -317,37 +326,51 @@ def sref(elem, doc):
                            elem.next.text))
     ):
         pnum, elem.next.text = match.groups()
-        target = f'{name}#{pnum}'
 
     label = pf.Str(f'[{name}]' + (f'/{pnum}' if pnum else ''))
-    link = pf.Link(label, url=f'https://eel.is/c++draft/{target}')
-    info = srefs.get(name)
-    if info is None:
+    definition = 'sdef' in elem.classes
+    if definition:
+        number = elem.attributes.get('num', '')
+        title = elem.attributes.get('title', '')
+        if not (number.strip() and title.strip()):
+            raise ValueError(
+                f'mpark/wg21: .sdef for [{name}] requires nonempty num and title')
+    elif info:
+        number, title, url = info
+        if pnum and not url.startswith('#'):
+            url += f'#{pnum}'
+    else:
         pf.debug(f"""[WARNING] mpark/wg21: stable name {name} not found.
-          Tip: run `make update` to refresh the local databases, including stable names""")
-        return link
+              Check the spelling or run `make update` to refresh the local databases.""")
+        return label
 
-    number, title = info
-    link.title = f'{number} {title}' + (f', paragraph {pnum}' if pnum else '')
+    full_title = ' '.join(part for part in (number, title) if part)
+    tag = label
+    if not definition:
+        tag = pf.Link(
+            label, url=url,
+            title=full_title.strip() +
+                  (f', paragraph {pnum}' if pnum else ''))
     # Spans request the title and optional number; links render just the tag.
     if isinstance(elem, pf.Link):
-        return link
+        return tag
 
-    prefix = title
-    if number and doc.get_metadata('number-srefs', True) and 'unnumbered' not in elem.classes:
-        prefix = f'{number} {title}' if title else number
+    # A definition's explicit number is independent of reference numbering.
+    numbered = definition or doc.get_metadata('number-srefs', True)
+    prefix = (full_title if numbered and 'unnumbered' not in elem.classes
+              else title)
     if 'abbr_ref' in elem.classes and prefix:
         if doc.format == 'latex':
             # Raw tags stay out of PDF bookmarks; the template suppresses them
             # while typesetting the TOC.
             text = pf.convert_text(
-                pf.Doc(pf.Plain(pf.Space(), link), api_version=doc.api_version),
+                pf.Doc(pf.Plain(pf.Space(), tag), api_version=doc.api_version),
                 input_format='panflute', output_format='latex').rstrip()
             tag = pf.RawInline(r'\headingtag{' + text + '}', 'latex')
         else:
-            tag = pf.Span(pf.Space(), link, classes=['abbr_ref'])
+            tag = pf.Span(pf.Space(), tag, classes=['abbr_ref'])
         return [pf.Str(prefix), tag]
-    return pf.Span(pf.Str(prefix), pf.Space(), link) if prefix else link
+    return pf.Span(pf.Str(prefix), pf.Space(), tag) if prefix else tag
 
 def wording(elem, doc):
     if not (isinstance(elem, pf.Div) and 'wording' in elem.classes):
@@ -764,6 +787,25 @@ def header(elem, doc):
     if not isinstance(elem, pf.Header):
         return None
 
+    # Pandoc has already registered references using the plain heading text.
+    if 'sdef' in elem.classes:
+        elem.classes.remove('sdef')
+        attributes = {key: elem.attributes.pop(key)
+                      for key in ('num', 'title') if key in elem.attributes}
+        elem.content = [pf.Span(*elem.content, classes=['sdef', 'abbr_ref'],
+                                attributes=attributes)]
+
+        # Register definitions in this pass so references may precede them.
+        name = pf.stringify(elem).partition('#')[0]
+        # Repeated local definitions warn; working-draft entries may be replaced.
+        if name in srefs and srefs[name][2].startswith('#'):
+            pf.debug(f'[WARNING] mpark/wg21: stable name {name} declared more than once.')
+        else:
+            elem.identifier = elem.identifier or name
+            srefs[name] = (
+                attributes.get('num', ''), attributes.get('title', ''),
+                f'#{elem.identifier}')
+
     # Mark explicit references before formatting, including through inline wrappers.
     def heading_sref(elem, _):
         if isinstance(elem, pf.Span) and 'sref' in elem.classes:
@@ -934,7 +976,7 @@ def not_proposed(elem, doc):
 
 # WG21 formatting shared by documents and slides.
 formatting = [
-    sref,
+    stable_name,
     diff,
     divspan,
     *[code_init, embed_md_init, not_proposed]
@@ -1011,6 +1053,15 @@ class CodeElems:
     @classmethod
     def _convert_blocks(cls, blocks, token, doc):
         output_format = render_format(doc.format)
+
+        if doc.format == 'revealjs':
+            # Fragments use the HTML writer, so supply Reveal's slide URLs.
+            def slide_link(elem, _):
+                if (isinstance(elem, pf.Link) and elem.url.startswith('#') and
+                        not elem.url.startswith('#/')):
+                    elem.url = '#/' + elem.url[1:]
+            for block in blocks:
+                block.walk(slide_link)
 
         def intersperse(lst, item):
             result = [item] * (len(lst) * 2 - 1)

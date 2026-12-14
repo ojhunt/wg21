@@ -1606,6 +1606,10 @@ scope<span class="abbr_ref"> [basic.scope.block]</span></a></li>
 <li><a href="#reference-heading" id="toc-reference-heading">Wording for
 6.4.3 Block scope<span class="abbr_ref">
 [basic.scope.block]</span></a></li>
+<li><a href="#local-reference-heading" id="toc-local-reference-heading">7.7 New section<span class="abbr_ref">
+[test.new.section]</span></a></li>
+<li><a href="#test.new.section" id="toc-test.new.section">7.7 New
+section<span class="abbr_ref"> [test.new.section]</span></a></li>
 <li><a href="#basic.life-1" id="toc-basic.life-1"><span class="toc-section-number">2.2</span> Lifetime<span class="abbr_ref">
 [basic.life]</span></a></li>
 <li><a href="#expr" id="toc-expr">7 Expressions<span class="abbr_ref">
@@ -1617,6 +1621,9 @@ scope<span class="abbr_ref"> [basic.scope.block]</span></a></li>
 Grammar<span class="abbr_ref"> [expr.prim.grammar]</span></a>
 <ul>
 <li><a href="#basic.life-3" id="toc-basic.life-3">6.8.4 Lifetime<span class="abbr_ref"> [basic.life]</span></a></li>
+<li><a href="#test.new.grammar" id="toc-test.new.grammar">7.5.1.1
+Additional grammar<span class="abbr_ref">
+[test.new.grammar]</span></a></li>
 </ul></li>
 </ul></li>
 </ul></li>
@@ -1668,6 +1675,14 @@ omit the section number.</p>
 <td><code class="sourceCode default">[basic.life]{.sref}/1</code></td>
 <td><span>6.8.4 Lifetime <a href="https://eel.is/c++draft/basic.life#1" title="6.8.4 Lifetime, paragraph 1">[basic.life]/1</a></span></td>
 </tr>
+<tr>
+<td><code class="sourceCode default">[test.new.section]</code></td>
+<td><a href="#test.new.section" title="7.7 New section">[test.new.section]</a></td>
+</tr>
+<tr>
+<td><code class="sourceCode default">[test.new.section]{.sref}</code></td>
+<td><span>7.7 New section <a href="#test.new.section" title="7.7 New section">[test.new.section]</a></span></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1701,6 +1716,8 @@ omit the section number.</p>
 </table>
 </div>
 <h1 data-number="2" id="stable-names-in-headings"><span class="header-section-number">2</span> Stable Names in Headings<a href="#stable-names-in-headings" class="self-link"></a></h1>
+<p>Forward references such as <a href="#test.new.section" title="7.7 New section">[test.new.section]</a>, <span>7.7 New section <a href="#test.new.section" title="7.7 New section">[test.new.section]</a></span>, and <a href="#local-additive-section" title="7.x Custom heading">[expr.add]</a>
+resolve to declarations later in the document.</p>
 <h2 data-number="2.1" id="basic.life"><span class="header-section-number">2.1</span> <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a><a href="#basic.life" class="self-link"></a></h2>
 <p>Implicit stable name links stay inline outside wording.</p>
 <h2 class="unnumbered" id="basic.scope.block">6.4.3 Block scope<span class="abbr_ref"> <a href="https://eel.is/c++draft/basic.scope.block" title="6.4.3 Block scope">[basic.scope.block]</a></span><a href="#basic.scope.block" class="self-link"></a></h2>
@@ -1710,6 +1727,21 @@ and title on the left.</p>
 scope<span class="abbr_ref"> <a href="https://eel.is/c++draft/basic.scope.block" title="6.4.3 Block scope">[basic.scope.block]</a></span><a href="#reference-heading" class="self-link"></a></h2>
 <p>References within a longer heading also put their tags on the
 right.</p>
+<h2 class="unnumbered" id="local-reference-heading">7.7 New section<span class="abbr_ref"> <a href="#test.new.section" title="7.7 New section">[test.new.section]</a></span><a href="#local-reference-heading" class="self-link"></a></h2>
+<p>The reference links to the definition below and puts its tag on the
+right.</p>
+<h2 class="unnumbered" id="test.new.section">7.7 New section<span class="abbr_ref"> [test.new.section]</span><a href="#test.new.section" class="self-link"></a></h2>
+<p>Inline references such as <a href="#test.new.section" title="7.7 New section">[test.new.section]</a> and <span>7.7 New section
+<a href="#test.new.section" title="7.7 New section">[test.new.section]</a></span> link to this
+heading. The same title appears without a number in <span>New section <a href="#test.new.section" title="7.7 New section">[test.new.section]</a></span>.</p>
+<p>An explicit link works too: <a href="#test.new.section" title="7.7 New section">[test.new.section]</a>. Escaped brackets stay
+literal: [test.new.section]. A custom destination stays unchanged: <a href="https://example.com/custom">test.new.section</a>.</p>
+<p>Inline code can link to a custom heading ID:
+<code class="sourceCode cpp"><span class="co">// See <span>7.8 Nested section <a href="#nested-section" title="7.8 Nested section">[test.new.nested]</a></span>.</span></code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// See <span>7.7 New section <a href="#test.new.section" title="7.7 New section">[test.new.section]</a></span>.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">// See <span>7.8 Nested section <a href="#nested-section" title="7.8 Nested section">[test.new.nested]</a></span>.</span></span></code></pre></div>
+<p>An unmatched reference such as [test.new.secton] produces a
+warning.</p>
 <h2 class="unnumbered unlisted" id="basic.scope"><a href="https://eel.is/c++draft/basic.scope" title="6.4 Scope">[basic.scope]</a><a href="#basic.scope" class="self-link"></a></h2>
 <p>Implicit stable name links stay inline, even in wording headings.
 Inline references such as <span>6.8.4 Lifetime <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span> stay inline too.</p>
@@ -1722,11 +1754,32 @@ numbering and keeps the tag on the right.</p>
 <p>References wrapped in
 <code class="sourceCode default cpp">.add</code> retain their underline
 and right-aligned tags.</p>
+<h3 class="unnumbered unlisted" id="nested-section">7.8 Nested
+section<span class="abbr_ref"> [test.new.nested]</span><a href="#nested-section" class="self-link"></a></h3>
+<p>Local references such as <a href="#nested-section" title="7.8 Nested section">[test.new.nested]</a> and <span>7.8 Nested
+section <a href="#nested-section" title="7.8 Nested section">[test.new.nested]</a></span> respect the
+heading’s explicit identifier, including in nested wording content and
+inline formatting.</p>
 </div>
+<h2 class="unnumbered unlisted" id="local-additive-section">7.x Custom
+heading<span class="abbr_ref"> [expr.add]</span><a href="#local-additive-section" class="self-link"></a></h2>
+<p>Declarations stay local even when their names exist in the working
+draft. Both explicit <span>7.x Custom heading <a href="#local-additive-section" title="7.x Custom heading">[expr.add]</a></span> and implicit <a href="#local-additive-section" title="7.x Custom heading">[expr.add]</a>
+references link here.</p>
+<h2 class="unnumbered unlisted" id="test.duplicate">7.9 First
+declaration<span class="abbr_ref"> [test.duplicate]</span><a href="#test.duplicate" class="self-link"></a></h2>
+<h2 class="unnumbered unlisted" id="test.duplicate-1">7.10 Second
+declaration<span class="abbr_ref"> [test.duplicate]</span><a href="#test.duplicate-1" class="self-link"></a></h2>
+<p>Duplicate declarations warn. References such as <a href="#test.duplicate" title="7.9 First declaration">[test.duplicate]</a> and <span>7.9 First
+declaration <a href="#test.duplicate" title="7.9 First declaration">[test.duplicate]</a></span> use the first
+declaration.</p>
 <h2 class="unnumbered" id="expr">7 Expressions<span class="abbr_ref"> <a href="https://eel.is/c++draft/expr" title="7 Expressions">[expr]</a></span><a href="#expr" class="self-link"></a></h2>
 <h3 class="unnumbered" id="expr.prim">7.5 Primary expressions<span class="abbr_ref"> <a href="https://eel.is/c++draft/expr.prim" title="7.5 Primary expressions">[expr.prim]</a></span><a href="#expr.prim" class="self-link"></a></h3>
 <h4 class="unnumbered" id="expr.prim.grammar">7.5.1 Grammar<span class="abbr_ref"> <a href="https://eel.is/c++draft/expr.prim.grammar" title="7.5.1 Grammar">[expr.prim.grammar]</a></span><a href="#expr.prim.grammar" class="self-link"></a></h4>
 <h5 class="unnumbered" id="basic.life-3">6.8.4 Lifetime<span class="abbr_ref"> <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span><a href="#basic.life-3" class="self-link"></a></h5>
+<h5 class="unnumbered" id="test.new.grammar">7.5.1.1 Additional
+grammar<span class="abbr_ref"> [test.new.grammar]</span><a href="#test.new.grammar" class="self-link"></a></h5>
+<h5 class="unnumbered unlisted" id="test.new.grammar-1"><span class="add"><ins>7.5.1.1 Additional grammar<span class="abbr_ref"> <a href="#test.new.grammar" title="7.5.1.1 Additional grammar">[test.new.grammar]</a></span></ins></span><a href="#test.new.grammar-1" class="self-link"></a></h5>
 <p>Explicit stable name tags align at the right edge, including fourth-
 and fifth-level headings. The table of contents omits these tags.</p>
 <h1 data-number="3" id="override-stable-name-links"><span class="header-section-number">3</span> Override stable name links<a href="#override-stable-name-links" class="self-link"></a></h1>

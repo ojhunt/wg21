@@ -7,15 +7,52 @@ check: actual
 	# Running warning tests...
 	@output="$$(pandoc $(DATADIR)/srefs.defs warnings/missing_citation.md \
 		-o /dev/null -t html --data-dir=$(DATADIR) -M data-dir=$(DATADIR) \
-		-d paper -d formatting 2>&1)"; \
+		-d paper -d formatting 2>&1)" \
+		|| { printf '%s\n' "$$output"; exit 1; }; \
 	printf '%s\n' "$$output"; \
-	printf '%s\n' "$$output" | grep -Fq 'Tip: run `make update` to refresh it'
+	grep -Fq 'Tip: run `make update` to refresh it' <<< "$$output"
 	@output="$$(pandoc $(DATADIR)/srefs.defs warnings/missing_revision.md \
 		-o /dev/null -t html --data-dir=$(DATADIR) -M data-dir=$(DATADIR) \
-		-d paper -d formatting 2>&1)"; \
+		-d paper -d formatting 2>&1)" \
+		|| { printf '%s\n' "$$output"; exit 1; }; \
 	printf '%s\n' "$$output"; \
-	printf '%s\n' "$$output" | grep -Fq 'citation P2806 requires a revision. (e.g. `[@P2806R0]`)'; \
-	! printf '%s\n' "$$output" | grep -Fq 'make update'
+	grep -Fq 'citation P2806 requires a revision. (e.g. `[@P2806R0]`)' <<< "$$output" \
+		&& ! grep -Fq 'make update' <<< "$$output"
+	# Running stable name tests...
+	@output="$$(pandoc $(DATADIR)/srefs.defs stable_names.md \
+		-o actual/stable_names_unnumbered.html --data-dir=$(DATADIR) \
+		-M data-dir=$(DATADIR) -d paper -d formatting \
+		-M number-srefs=false --wrap=none 2>&1)" \
+		|| { printf '%s\n' "$$output"; exit 1; }; \
+	printf '%s\n' "$$output"; \
+	grep -Fq 'stable name test.new.secton not found.' <<< "$$output" \
+		&& grep -Fq 'Check the spelling or run `make update`' <<< "$$output" \
+		&& grep -Fq 'stable name test.duplicate declared more than once.' <<< "$$output" \
+		&& ! grep -Fq 'stable name expr.add declared more than once.' <<< "$$output" \
+		&& ! grep -Fq 'stable name test.new.section not found.' <<< "$$output" \
+		&& grep -Fq 'Inline references such as <a href="#test.new.section" title="7.7 New section">[test.new.section]</a>' actual/stable_names_unnumbered.html \
+		&& grep -Fq 'Escaped brackets stay literal: [test.new.section].' actual/stable_names_unnumbered.html \
+		&& grep -Fq 'href="https://example.com/custom">test.new.section</a>' actual/stable_names_unnumbered.html \
+		&& grep -Fq '<span>New section <a href="#test.new.section"' actual/stable_names_unnumbered.html \
+		&& ! grep -Fq '<span>7.7 New section <a href="#test.new.section"' actual/stable_names_unnumbered.html \
+		&& grep -Fq 'id="toc-test.new.section">7.7 New section<span class="abbr_ref"> [test.new.section]</span></a>' actual/stable_names_unnumbered.html \
+		&& grep -Fq 'id="toc-basic.scope.block">Block scope<span class="abbr_ref"> [basic.scope.block]</span></a>' actual/stable_names_unnumbered.html
+	# A character reference keeps a whitespace-only attribute valid Markdown.
+	@for attributes in '' 'num=7.7' 'title="New section"' \
+		'num=7.7 title=""' 'num=7.7 title="&#32;"' \
+		'num="" title="New section"' 'num="&#32;" title="New section"'; do \
+		if output="$$(printf '%s\n' '---' 'title: Validation' \
+			'document: P0000R0' 'date: 2026-01-01' '---' '' \
+			"# test.invalid {- .sdef $$attributes}" | \
+			pandoc $(DATADIR)/srefs.defs - -o /dev/null -t html \
+			--data-dir=$(DATADIR) -M data-dir=$(DATADIR) \
+			-d paper -d formatting 2>&1)"; then \
+			printf 'Expected .sdef without nonempty num and title to fail.\n' >&2; \
+			exit 1; \
+		fi; \
+		grep -Fq '.sdef for [test.invalid] requires nonempty num and title' <<< "$$output" \
+			|| { printf '%s\n' "$$output"; exit 1; }; \
+	done
 	# Running table-of-contents option tests...
 	@pandoc $(DATADIR)/srefs.defs options/toc_disabled.md \
 		-o actual/toc_disabled.html --data-dir=$(DATADIR) -M data-dir=$(DATADIR) \

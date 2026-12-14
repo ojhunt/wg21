@@ -27,6 +27,8 @@ Examples:
 | `[basic.life]/2.1`{.default}                | [basic.life]/2.1                |
 | `[basic.life]{.sref}`{.default}             | [basic.life]{.sref}             |
 | `[basic.life]{.sref}/1`{.default}           | [basic.life]{.sref}/1           |
+| `[test.new.section]`{.default}              | [test.new.section]              |
+| `[test.new.section]{.sref}`{.default}       | [test.new.section]{.sref}       |
 
 Also supported:
 
@@ -36,6 +38,9 @@ Also supported:
 | `[basic.life]{- .sref}`{.default}          | [basic.life]{- .sref}          |
 
 # Stable Names in Headings
+
+Forward references such as [test.new.section], [test.new.section]{.sref}, and
+[expr.add] resolve to declarations later in the document.
 
 ## [basic.life]
 
@@ -49,6 +54,30 @@ and title on the left.
 ## Wording for [basic.scope.block]{.sref} {- #reference-heading}
 
 References within a longer heading also put their tags on the right.
+
+## [test.new.section]{.sref} {- #local-reference-heading}
+
+The reference links to the definition below and puts its tag on the right.
+
+## test.new.section {- .sdef num=7.7 title="New section"}
+
+Inline references such as [test.new.section] and [test.new.section]{.sref}
+link to this heading.
+The same title appears without a number in [test.new.section]{- .sref}.
+
+An explicit link works too: [test.new.section](#test.new.section).
+Escaped brackets stay literal: \[test.new.section\].
+A custom destination stays unchanged: [test.new.section](https://example.com/custom).
+
+Inline code can link to a custom heading ID:
+`// See @[test.new.nested]{.sref}@.`{.cpp}.
+
+```cpp
+// See @[test.new.section]{.sref}@.
+// See @[test.new.nested]{.sref}@.
+```
+
+An unmatched reference such as [test.new.secton]{.sref} produces a warning.
 
 ::: wording
 
@@ -68,8 +97,26 @@ and keeps the tag on the right.
 
 References wrapped in `.add` retain their underline and right-aligned tags.
 
+### test.new.nested {- #nested-section .unlisted .sdef num=7.8 title="Nested section"}
+
+Local references such as [test.new.nested] and [test.new.nested]{.sref} respect
+the heading's explicit identifier, including in nested wording content and
+inline formatting.
+
 :::
 :::
+
+## expr.add {- #local-additive-section .unlisted .sdef num=7.x title="Custom heading"}
+
+Declarations stay local even when their names exist in the working draft.
+Both explicit [expr.add]{.sref} and implicit [expr.add] references link here.
+
+## test.duplicate {- .unlisted .sdef num=7.9 title="First declaration"}
+
+## test.duplicate {- .unlisted .sdef num=7.10 title="Second declaration"}
+
+Duplicate declarations warn. References such as [test.duplicate] and
+[test.duplicate]{.sref} use the first declaration.
 
 ::: wording
 
@@ -80,6 +127,10 @@ References wrapped in `.add` retain their underline and right-aligned tags.
 #### [expr.prim.grammar]{.sref} {-}
 
 ##### [basic.life]{.sref} {-}
+
+##### test.new.grammar {- .sdef num=7.5.1.1 title="Additional grammar"}
+
+##### [[test.new.grammar]{.sref}]{.add} {- .unlisted}
 
 Explicit stable name tags align at the right edge, including fourth- and
 fifth-level headings. The table of contents omits these tags.
