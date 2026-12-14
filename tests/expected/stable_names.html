@@ -454,6 +454,15 @@ color: var(--toc-hover-text, #244d6b);
 outline: 2px solid var(--toc-accent, #2878b5);
 outline-offset: 1px;
 }
+
+.abbr_ref {
+float: right;
+margin-left: 0.5em;
+text-decoration: inherit;
+}
+nav .abbr_ref {
+display: none;
+}
 table thead tr {
 border-bottom: 3px solid black;
 border-bottom-style: double;
@@ -1588,22 +1597,38 @@ Tests</h2>
 </div>
 <ul>
 <li><a href="#stable-names" id="toc-stable-names"><span class="toc-section-number">1</span> Stable Names</a></li>
-<li><a href="#override-stable-name-links" id="toc-override-stable-name-links"><span class="toc-section-number">2</span> Override stable name links</a></li>
+<li><a href="#stable-names-in-headings" id="toc-stable-names-in-headings"><span class="toc-section-number">2</span> Stable Names in Headings</a>
+<ul>
+<li><a href="#basic.life" id="toc-basic.life"><span class="toc-section-number">2.1</span> [basic.life]</a></li>
+<li><a href="#basic.scope.block" id="toc-basic.scope.block">6.4.3 Block
+scope<span class="abbr_ref"> [basic.scope.block]</span></a></li>
+<li><a href="#reference-heading" id="toc-reference-heading">Wording for
+6.4.3 Block scope<span class="abbr_ref">
+[basic.scope.block]</span></a></li>
+<li><a href="#basic.life-1" id="toc-basic.life-1"><span class="toc-section-number">2.2</span> Lifetime<span class="abbr_ref">
+[basic.life]</span></a></li>
+<li><a href="#expr" id="toc-expr">7 Expressions<span class="abbr_ref">
+[expr]</span></a>
+<ul>
+<li><a href="#expr.prim" id="toc-expr.prim">7.5 Primary expressions<span class="abbr_ref"> [expr.prim]</span></a>
+<ul>
+<li><a href="#expr.prim.grammar" id="toc-expr.prim.grammar">7.5.1
+Grammar<span class="abbr_ref"> [expr.prim.grammar]</span></a>
+<ul>
+<li><a href="#basic.life-3" id="toc-basic.life-3">6.8.4 Lifetime<span class="abbr_ref"> [basic.life]</span></a></li>
+</ul></li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li><a href="#override-stable-name-links" id="toc-override-stable-name-links"><span class="toc-section-number">3</span> Override stable name links</a></li>
 </ul>
 </nav>
 <h1 data-number="1" id="stable-names"><span class="header-section-number">1</span> Stable Names<a href="#stable-names" class="self-link"></a></h1>
 <p>Stable names are written as
 <code class="sourceCode cpp"><span class="op">[</span>basic<span class="op">.</span>life<span class="op">]{.</span>sref<span class="op">}</span></code>,
 and render as <span>6.8.4 Lifetime <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span>.</p>
-<ul>
-<li>Add the
-<code class="sourceCode cpp"><span class="op">-</span></code> or
-<code class="sourceCode cpp"><span class="op">.</span>unnumbered</code>
-class to omit the section number.</li>
-<li>Add the
-<code class="sourceCode cpp"><span class="op">.</span>title</code> class
-to add the section title.</li>
-</ul>
+<p>Add <code class="sourceCode cpp"><span class="op">-</span></code> to
+omit the section number.</p>
 <p>Examples:</p>
 <div class="table-wrapper">
 <table>
@@ -1642,14 +1667,6 @@ to add the section title.</li>
 <td><code class="sourceCode default">[basic.life]{.sref}/1</code></td>
 <td><span>6.8.4 Lifetime <a href="https://eel.is/c++draft/basic.life#1" title="6.8.4 Lifetime, paragraph 1">[basic.life]/1</a></span></td>
 </tr>
-<tr>
-<td><code class="sourceCode default">[basic.life]{.sref .title}</code></td>
-<td><span>6.8.4 Lifetime <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span></td>
-</tr>
-<tr>
-<td><code class="sourceCode default">[basic.life]{.sref .title}/1</code></td>
-<td><span>6.8.4 Lifetime <a href="https://eel.is/c++draft/basic.life#1" title="6.8.4 Lifetime, paragraph 1">[basic.life]/1</a></span></td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -1676,13 +1693,42 @@ to add the section title.</li>
 <td><span>6.8.4 Lifetime <a href="https://eel.is/c++draft/basic.life#1" title="6.8.4 Lifetime, paragraph 1">[basic.life]/1</a></span></td>
 </tr>
 <tr>
-<td><code class="sourceCode default">[basic.life]{- .sref .title}</code></td>
+<td><code class="sourceCode default">[basic.life]{- .sref}</code></td>
 <td><span>Lifetime <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span></td>
 </tr>
 </tbody>
 </table>
 </div>
-<h1 data-number="2" id="override-stable-name-links"><span class="header-section-number">2</span> Override stable name links<a href="#override-stable-name-links" class="self-link"></a></h1>
+<h1 data-number="2" id="stable-names-in-headings"><span class="header-section-number">2</span> Stable Names in Headings<a href="#stable-names-in-headings" class="self-link"></a></h1>
+<h2 data-number="2.1" id="basic.life"><span class="header-section-number">2.1</span> <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a><a href="#basic.life" class="self-link"></a></h2>
+<p>Implicit stable name links stay inline outside wording.</p>
+<h2 class="unnumbered" id="basic.scope.block">6.4.3 Block scope<span class="abbr_ref"> <a href="https://eel.is/c++draft/basic.scope.block" title="6.4.3 Block scope">[basic.scope.block]</a></span><a href="#basic.scope.block" class="self-link"></a></h2>
+<p>Explicit stable name tags move to the right while keeping the number
+and title on the left.</p>
+<h2 class="unnumbered" id="reference-heading">Wording for 6.4.3 Block
+scope<span class="abbr_ref"> <a href="https://eel.is/c++draft/basic.scope.block" title="6.4.3 Block scope">[basic.scope.block]</a></span><a href="#reference-heading" class="self-link"></a></h2>
+<p>References within a longer heading also put their tags on the
+right.</p>
+<h2 class="unnumbered unlisted" id="basic.scope"><a href="https://eel.is/c++draft/basic.scope" title="6.4 Scope">[basic.scope]</a><a href="#basic.scope" class="self-link"></a></h2>
+<p>Implicit stable name links stay inline, even in wording headings.
+Inline references such as <span>6.8.4 Lifetime <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span> stay inline too.</p>
+<h2 data-number="2.2" id="basic.life-1"><span class="header-section-number">2.2</span> Lifetime<span class="abbr_ref">
+<a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span><a href="#basic.life-1" class="self-link"></a></h2>
+<p>Omitting the reference’s section number retains automatic heading
+numbering and keeps the tag on the right.</p>
+<div class="add">
+<h3 class="unnumbered unlisted" id="basic.life-2"><span class="add"><ins>6.8.4 Lifetime<span class="abbr_ref"> <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span></ins></span><a href="#basic.life-2" class="self-link"></a></h3>
+<p>References wrapped in
+<code class="sourceCode default cpp">.add</code> retain their underline
+and right-aligned tags.</p>
+</div>
+<h2 class="unnumbered" id="expr">7 Expressions<span class="abbr_ref"> <a href="https://eel.is/c++draft/expr" title="7 Expressions">[expr]</a></span><a href="#expr" class="self-link"></a></h2>
+<h3 class="unnumbered" id="expr.prim">7.5 Primary expressions<span class="abbr_ref"> <a href="https://eel.is/c++draft/expr.prim" title="7.5 Primary expressions">[expr.prim]</a></span><a href="#expr.prim" class="self-link"></a></h3>
+<h4 class="unnumbered" id="expr.prim.grammar">7.5.1 Grammar<span class="abbr_ref"> <a href="https://eel.is/c++draft/expr.prim.grammar" title="7.5.1 Grammar">[expr.prim.grammar]</a></span><a href="#expr.prim.grammar" class="self-link"></a></h4>
+<h5 class="unnumbered" id="basic.life-3">6.8.4 Lifetime<span class="abbr_ref"> <a href="https://eel.is/c++draft/basic.life" title="6.8.4 Lifetime">[basic.life]</a></span><a href="#basic.life-3" class="self-link"></a></h5>
+<p>Explicit stable name tags align at the right edge, including fourth-
+and fifth-level headings. The table of contents omits these tags.</p>
+<h1 data-number="3" id="override-stable-name-links"><span class="header-section-number">3</span> Override stable name links<a href="#override-stable-name-links" class="self-link"></a></h1>
 <p>Override <a href="https://isocpp.org">over.match</a> to something
 else.</p>
 </div>

@@ -63,10 +63,34 @@ This heading checks highlighted inline code in section titles.
 
 This heading should not show a section number.
 
+::: {#grouped-headings .wording}
+
+## Headings in Divs
+
+Headings inside a wording block appear in the table of contents.
+
+::: group
+
+### Nested Div Heading
+
+Nested Divs preserve heading numbering and table-of-contents links.
+
+:::
+
+### Unlisted Div Heading {- .unlisted}
+
+An unlisted heading stays out of the table of contents even inside a Div.
+
+:::
+
+## After Divs
+
+Heading numbering continues after the wording block.
+
 ## Unlisted Heading {- .unlisted}
 
 This heading should not show a section number and should be absent from the TOC.
 
 ### [intro.compliance.general]{.sref} {-}
 
-This heading checks stable-name references in an unnumbered section heading.
+This heading checks stable name references in an unnumbered section heading.

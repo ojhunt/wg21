@@ -63,6 +63,8 @@ check:
 	@grep -Fq 'href="https://eel.is/c++draft/basic.scope"' $(output)
 	@grep -Eq '<span>[0-9.]+ Lifetime <a href="https://eel.is/c\+\+draft/basic.life"' $(output)
 	@grep -Fq '<span>Lifetime <a href="https://eel.is/c++draft/basic.life"' $(no_document_output)
+	@grep -Eq '<h2 class="unnumbered">[0-9.]+ Block scope<span class="abbr_ref"> <a href="https://eel.is/c\+\+draft/basic.scope.block"' $(output)
+	@grep -Eq '<h2 class="unnumbered"><span class="add"><ins>[0-9.]+ Lifetime<span class="abbr_ref"> <a href="https://eel.is/c\+\+draft/basic.life"' $(output)
 	@grep -Fq 'href="https://wg21.link/p2688r5"' $(output)
 	@grep -Fq 'Pattern Matching:' $(output)
 	@grep -Fq '<h1 class="unnumbered">References</h1>' $(output)

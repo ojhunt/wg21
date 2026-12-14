@@ -133,6 +133,7 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareRobustCommand{\headingtag}[1]{\texorpdfstring{\hfill#1}{}}
 % Keep the class's formatting, replacing run-in spacing with block spacing.
 \usepackage{etoolbox}
 \patchcmd{\oldparagraph}{-1em}{1.5ex plus .2ex}{\let\paragraph\oldparagraph}{}
@@ -222,6 +223,7 @@ Author\\&<\href{mailto:test@example.com}{\nolinkurl{test@example.com}}>\\}
 \hypersetup{linkcolor=black}
 \setcounter{tocdepth}{2}
 \hypertarget{toctitle}{\label{toctitle}}
+\renewcommand{\headingtag}[1]{}
 \tableofcontents
 }
 \begin{Shaded}

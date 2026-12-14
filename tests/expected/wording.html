@@ -454,6 +454,15 @@ color: var(--toc-hover-text, #244d6b);
 outline: 2px solid var(--toc-accent, #2878b5);
 outline-offset: 1px;
 }
+
+.abbr_ref {
+float: right;
+margin-left: 0.5em;
+text-decoration: inherit;
+}
+nav .abbr_ref {
+display: none;
+}
 table thead tr {
 border-bottom: 3px solid black;
 border-bottom-style: double;
@@ -1588,16 +1597,15 @@ background-color: #4b6345;
 <ul>
 <li><a href="#wording-blocks" id="toc-wording-blocks"><span class="toc-section-number">1</span> Wording Blocks</a>
 <ul>
-<li><a href="#intro.compliance.general" id="toc-intro.compliance.general"><span>4.1.1 General
+<li><a href="#intro.compliance.general" id="toc-intro.compliance.general">4.1.1 General<span class="abbr_ref">
 [intro.compliance.general]</span></a></li>
-<li><a href="#cpp.error" id="toc-cpp.error"><span>15.9 Diagnostic
-directives [cpp.error]</span></a></li>
+<li><a href="#cpp.error" id="toc-cpp.error">15.9 Diagnostic
+directives<span class="abbr_ref"> [cpp.error]</span></a></li>
 </ul></li>
 </ul>
 </nav>
 <h1 data-number="1" id="wording-blocks"><span class="header-section-number">1</span> Wording Blocks<a href="#wording-blocks" class="self-link"></a></h1>
-<h2 class="unnumbered" id="intro.compliance.general"><span>4.1.1 General
-<a href="https://eel.is/c++draft/intro.compliance.general" title="4.1.1 General">[intro.compliance.general]</a></span><a href="#intro.compliance.general" class="self-link"></a></h2>
+<h2 class="unnumbered" id="intro.compliance.general">4.1.1 General<span class="abbr_ref"> <a href="https://eel.is/c++draft/intro.compliance.general" title="4.1.1 General">[intro.compliance.general]</a></span><a href="#intro.compliance.general" class="self-link"></a></h2>
 <p><span class="marginalizedparent"><a href="#pnum-1" id="pnum-1" class="marginalized">1</a></span> The set of <em>diagnosable rules</em>
 consists of all syntactic and semantic rules in this document except for
 those rules containing an explicit notation that “no diagnostic is
@@ -1648,8 +1656,7 @@ deduction <a href="https://eel.is/c++draft/temp.deduct" title="13.10.3 Template 
 library Clauses specify partial definitions. Private members are not
 specified, but each implementation shall supply them to complete the
 definitions according to the description in the library Clauses.</p>
-<h2 class="unnumbered" id="cpp.error"><span>15.9 Diagnostic directives
-<a href="https://eel.is/c++draft/cpp.error" title="15.9 Diagnostic directives">[cpp.error]</a></span><a href="#cpp.error" class="self-link"></a></h2>
+<h2 class="unnumbered" id="cpp.error">15.9 Diagnostic directives<span class="abbr_ref"> <a href="https://eel.is/c++draft/cpp.error" title="15.9 Diagnostic directives">[cpp.error]</a></span><a href="#cpp.error" class="self-link"></a></h2>
 <p><span class="marginalizedparent"><a href="#pnum-11" id="pnum-11" class="marginalized">1</a></span> A preprocessing directive of the
 form</p>
 <blockquote>

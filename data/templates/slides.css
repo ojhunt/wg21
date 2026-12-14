@@ -22,6 +22,10 @@
   text-align: left;
 }
 
+.reveal .abbr_ref a {
+  line-height: inherit;
+}
+
 .reveal #title-slide,
 .reveal section.slide {
   box-sizing: border-box;

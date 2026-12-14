@@ -39,6 +39,7 @@ $endif$
 $fonts.latex()$
 $font-settings.latex()$
 $common.latex()$
+\DeclareRobustCommand{\headingtag}[1]{\texorpdfstring{\hfill#1}{}}
 $if(block-headings)$
 % Keep the class's formatting, replacing run-in spacing with block spacing.
 \usepackage{etoolbox}
@@ -135,6 +136,7 @@ $endif$
 $endif$
 \setcounter{tocdepth}{$toc-depth$}
 \hypertarget{toctitle}{\label{toctitle}}
+\renewcommand{\headingtag}[1]{}
 \tableofcontents
 }
 $endif$

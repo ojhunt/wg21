@@ -95,3 +95,12 @@ new();
 
 #. [A numbered note.]{.note}
 :::
+
+## [basic.scope.block]{.sref} {-}
+
+The section number and title stay on the left, with the stable name tag on
+the right.
+
+## [[basic.life]{.sref}]{.add} {-}
+
+References wrapped in `.add` retain their underline and right-aligned tags.

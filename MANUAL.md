@@ -1509,25 +1509,25 @@ x match {
 
 ## Stable Names
 
-Stable names come in two flavors: *explicit* and *implicit* .
+Stable name references come in two flavors: *implicit* and *explicit*.
 
 [Run `make update` to re-fetch and update the local databases, including stable names.]{.note}
 
-### Implicit Stable Names
+### Implicit Stable Name References
 
-*Implicit* stable names are [`shortcut_reference_links`] such as `[stable.name]`.
-It automatically links to <https://eel.is/c++draft/stable.name>, if such a stable
-name exists. This is typically used in quoting standard paragraphs like this:
+*Implicit* stable name references are [`shortcut_reference_links`] such as `[stable.name]`.
+It automatically links to <https://eel.is/c++draft/stable.name>, if such a stable name exists.
+This is typically used in quoting standard paragraphs like this:
 
 ```render
 > [...] whose lifetime has begun and has not ended ([basic.life]).
 ```
 
-### Explicit Stable Names
+### Explicit Stable Name References
 
-*Explicit* stable names are [bracketed `Span` elements][divspan] that look like:
-`[stable.name]@=={.sref}==@`{.default}. By default, a leading section number and
-the section title is automatically rendered.
+*Explicit* stable name references are [bracketed `Span` elements][divspan] that look
+like: `[stable.name]@=={.sref}==@`{.default}. By default, a leading section number
+and the section title is automatically rendered.
 
 For example:
 
@@ -1539,21 +1539,36 @@ Modify section [basic.life]{.sref}:
 ...
 :::
 
-This is also useful in a header when updating large bodies of wording:
+Add `-` or `.unnumbered` to the reference to omit its section number:
 
 ::: render
 ```
-## [basic.life]{.sref} {- .unlisted}
+Modify section [basic.life]{- .sref}:
 ```
 :::
 
-[The `{- .unlisted}`{.default} is applied to the header itself, to
-[disable the section numbering](#disable-section-number) and to
-[exclude it from the table of contents](#exclude-from-toc)]{.note}
+See [](#numbering-stable-names) for how to disable numbering at the document-level.
 
-Lastly, you may also add the class `-` or `.unnumbered` to to omit the section number.
+### Stable Name References in Headings
 
-This is useful if you prefer to use the regular header numbering instead:
+In headings, explicit stable name references place the section number and title
+on the left and the stable name tag on the right:
+
+::: render
+```
+## [basic.life]{.sref} {-}
+```
+:::
+
+Here, `-` [disables automatic heading numbering](#disable-section-number) and
+keeps the working draft's section number. Add `.unlisted` to the heading as
+`## [basic.life]{.sref} {- .unlisted}`{.default} to also
+[exclude it from the table of contents](#exclude-from-toc).
+
+The table of contents and PDF bookmarks omit the stable name tag.
+
+Put `-` on the reference instead to omit its section number and use automatic
+heading numbering:
 
 ```{=markdown}
 +----------------------------------------------------------+----------------------------------------------------------+
@@ -1564,8 +1579,6 @@ This is useful if you prefer to use the regular header numbering instead:
 | ```                                                      |                                                          |
 +----------------------------------------------------------+----------------------------------------------------------+
 ```
-
-See [](#numbering-stable-names) for how to disable numbering at the document-level.
 
 ### Paragraph Link
 
@@ -1863,7 +1876,7 @@ must be listed again.
 By default *explicit* stable names such as `[basic.life]{.sref}`{.default}
 renders with a leading section number and the section title.
 
-As mentioned in [Explicit Stable Names], you can disable numbering at
+As mentioned in [Explicit Stable Name References], you can disable numbering at
 the element-level via `[basic.life]{- .sref}` or `[basic.life]{.unnumbered .sref}`.
 To disable at the document-level, you can specify `number-srefs: false` in the YAML metadata:
 

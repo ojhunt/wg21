@@ -36,6 +36,17 @@
   outline-offset: 1px;
 }
 
+/* Keep heading tags at the right edge, including inside styled references. */
+.abbr_ref {
+  float: right;
+  margin-left: 0.5em;
+  text-decoration: inherit;
+}
+
+nav .abbr_ref {
+  display: none;
+}
+
 table thead tr {
   border-bottom: 3px solid black;
   border-bottom-style: double;

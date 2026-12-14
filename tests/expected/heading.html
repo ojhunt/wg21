@@ -454,6 +454,15 @@ color: var(--toc-hover-text, #244d6b);
 outline: 2px solid var(--toc-accent, #2878b5);
 outline-offset: 1px;
 }
+
+.abbr_ref {
+float: right;
+margin-left: 0.5em;
+text-decoration: inherit;
+}
+nav .abbr_ref {
+display: none;
+}
 table thead tr {
 border-bottom: 3px solid black;
 border-bottom-style: double;
@@ -1600,6 +1609,11 @@ background-color: #4b6345;
 <code class="sourceCode cpp">x <span class="op">&amp;</span> y</code></a></li>
 <li><a href="#disabled-numbering" id="toc-disabled-numbering">Disabled
 Numbering</a></li>
+<li><a href="#headings-in-divs" id="toc-headings-in-divs"><span class="toc-section-number">2.5</span> Headings in Divs</a>
+<ul>
+<li><a href="#nested-div-heading" id="toc-nested-div-heading"><span class="toc-section-number">2.5.1</span> Nested Div Heading</a></li>
+</ul></li>
+<li><a href="#after-divs" id="toc-after-divs"><span class="toc-section-number">2.6</span> After Divs</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -1655,12 +1669,27 @@ number.</p>
 <p>This heading checks highlighted inline code in section titles.</p>
 <h2 class="unnumbered" id="disabled-numbering">Disabled Numbering<a href="#disabled-numbering" class="self-link"></a></h2>
 <p>This heading should not show a section number.</p>
+<div id="grouped-headings" class="wording">
+<h2 data-number="2.5" id="headings-in-divs"><span class="header-section-number">2.5</span> Headings in Divs<a href="#headings-in-divs" class="self-link"></a></h2>
+<p>Headings inside a wording block appear in the table of contents.</p>
+<section id="nested-div-heading" class="group" data-number="2.5.1">
+<h3 data-number="2.5.1"><span class="header-section-number">2.5.1</span>
+Nested Div Heading<a href="#nested-div-heading" class="self-link"></a></h3>
+<p>Nested Divs preserve heading numbering and table-of-contents
+links.</p>
+</section>
+<h3 class="unnumbered unlisted" id="unlisted-div-heading">Unlisted Div
+Heading<a href="#unlisted-div-heading" class="self-link"></a></h3>
+<p>An unlisted heading stays out of the table of contents even inside a
+Div.</p>
+</div>
+<h2 data-number="2.6" id="after-divs"><span class="header-section-number">2.6</span> After Divs<a href="#after-divs" class="self-link"></a></h2>
+<p>Heading numbering continues after the wording block.</p>
 <h2 class="unnumbered unlisted" id="unlisted-heading">Unlisted Heading<a href="#unlisted-heading" class="self-link"></a></h2>
 <p>This heading should not show a section number and should be absent
 from the TOC.</p>
-<h3 class="unnumbered" id="intro.compliance.general"><span>4.1.1 General
-<a href="https://eel.is/c++draft/intro.compliance.general" title="4.1.1 General">[intro.compliance.general]</a></span><a href="#intro.compliance.general" class="self-link"></a></h3>
-<p>This heading checks stable-name references in an unnumbered section
+<h3 class="unnumbered" id="intro.compliance.general">4.1.1 General<span class="abbr_ref"> <a href="https://eel.is/c++draft/intro.compliance.general" title="4.1.1 General">[intro.compliance.general]</a></span><a href="#intro.compliance.general" class="self-link"></a></h3>
+<p>This heading checks stable name references in an unnumbered section
 heading.</p>
 </div>
 </div>

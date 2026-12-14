@@ -133,6 +133,7 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareRobustCommand{\headingtag}[1]{\texorpdfstring{\hfill#1}{}}
 % Keep the class's formatting, replacing run-in spacing with block spacing.
 \usepackage{etoolbox}
 \patchcmd{\oldparagraph}{-1em}{1.5ex plus .2ex}{\let\paragraph\oldparagraph}{}
@@ -220,8 +221,9 @@ Author\\&<\href{mailto:test@example.com}{\nolinkurl{test@example.com}}>\\}
 
 {
 \hypersetup{linkcolor=black}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{5}
 \hypertarget{toctitle}{\label{toctitle}}
+\renewcommand{\headingtag}[1]{}
 \tableofcontents
 }
 \section{\texorpdfstring{Stable
@@ -232,16 +234,7 @@ Stable names are written as
 and render as {6.8.4 Lifetime
 \href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}}.
 
-\begin{itemize}
-\tightlist
-\item
-  Add the \VERB|\OperatorTok{{-}}| or
-  \VERB|\OperatorTok{.}\NormalTok{unnumbered}| class to omit the section
-  number.
-\item
-  Add the \VERB|\OperatorTok{.}\NormalTok{title}| class to add the
-  section title.
-\end{itemize}
+Add \VERB|\OperatorTok{{-}}| to omit the section number.
 
 Examples:
 
@@ -269,10 +262,6 @@ Examples:
 \href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}} \\
 \VERB|\NormalTok{[basic.life]\{.sref\}/1}| & {6.8.4 Lifetime
 \href{https://eel.is/c++draft/basic.life\#1}{{[}basic.life{]}/1}} \\
-\VERB|\NormalTok{[basic.life]\{.sref .title\}}| & {6.8.4 Lifetime
-\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}} \\
-\VERB|\NormalTok{[basic.life]\{.sref .title\}/1}| & {6.8.4 Lifetime
-\href{https://eel.is/c++draft/basic.life\#1}{{[}basic.life{]}/1}} \\
 \end{longtable}
 }
 
@@ -294,10 +283,69 @@ Also supported:
 \endlastfoot
 \VERB|\NormalTok{[basic.life\#1]\{.sref\}}| & {6.8.4 Lifetime
 \href{https://eel.is/c++draft/basic.life\#1}{{[}basic.life{]}/1}} \\
-\VERB|\NormalTok{[basic.life]\{{-} .sref .title\}}| & {Lifetime
+\VERB|\NormalTok{[basic.life]\{{-} .sref\}}| & {Lifetime
 \href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}} \\
 \end{longtable}
 }
+
+\section{\texorpdfstring{Stable Names in
+Headings\hyperref[stable-names-in-headings]{}}{Stable Names in Headings}}\label{stable-names-in-headings}
+
+\subsection{\texorpdfstring{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}\hyperref[basic.life]{}}{{[}basic.life{]}}}\label{basic.life}
+
+Implicit stable name links stay inline outside wording.
+
+\subsection*{\texorpdfstring{6.4.3 Block scope\headingtag{
+\href{https://eel.is/c++draft/basic.scope.block}{{[}basic.scope.block{]}}}\hyperref[basic.scope.block]{}}{6.4.3 Block scope}}\label{basic.scope.block}
+\addcontentsline{toc}{subsection}{6.4.3 Block scope\headingtag{
+\href{https://eel.is/c++draft/basic.scope.block}{{[}basic.scope.block{]}}}{}}
+
+Explicit stable name tags move to the right while keeping the number and
+title on the left.
+
+\subsection*{\texorpdfstring{Wording for 6.4.3 Block scope\headingtag{
+\href{https://eel.is/c++draft/basic.scope.block}{{[}basic.scope.block{]}}}\hyperref[reference-heading]{}}{Wording for 6.4.3 Block scope}}\label{reference-heading}
+\addcontentsline{toc}{subsection}{Wording for
+6.4.3 Block scope\headingtag{
+\href{https://eel.is/c++draft/basic.scope.block}{{[}basic.scope.block{]}}}{}}
+
+References within a longer heading also put their tags on the right.
+
+\subsection*{\texorpdfstring{\href{https://eel.is/c++draft/basic.scope}{{[}basic.scope{]}}\hyperref[basic.scope]{}}{{[}basic.scope{]}}}\label{basic.scope}
+
+Implicit stable name links stay inline, even in wording headings. Inline
+references such as {6.8.4 Lifetime
+\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}} stay inline
+too.
+
+\subsection{\texorpdfstring{Lifetime\headingtag{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}}\hyperref[basic.life-1]{}}{Lifetime}}\label{basic.life-1}
+
+Omitting the reference's section number retains automatic heading
+numbering and keeps the tag on the right.
+
+{\color[HTML]{006e28}
+
+\subsubsection*{\texorpdfstring{{{\color[HTML]{006e28}\uline{6.8.4 Lifetime\headingtag{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}}}}}\hyperref[basic.life-2]{}}{6.8.4 Lifetime}}\label{basic.life-2}
+
+References wrapped in \VERB|\NormalTok{.add}| retain their underline and
+right-aligned tags.}
+
+\subsection*{\texorpdfstring{7 Expressions\headingtag{\href{https://eel.is/c++draft/expr}{{[}expr{]}}}\hyperref[expr]{}}{7 Expressions}}\label{expr}
+\addcontentsline{toc}{subsection}{7 Expressions\headingtag{\href{https://eel.is/c++draft/expr}{{[}expr{]}}}{}}
+
+\subsubsection*{\texorpdfstring{7.5 Primary expressions\headingtag{\href{https://eel.is/c++draft/expr.prim}{{[}expr.prim{]}}}\hyperref[expr.prim]{}}{7.5 Primary expressions}}\label{expr.prim}
+\addcontentsline{toc}{subsubsection}{7.5 Primary expressions\headingtag{\href{https://eel.is/c++draft/expr.prim}{{[}expr.prim{]}}}{}}
+
+\paragraph*{\texorpdfstring{7.5.1 Grammar\headingtag{
+\href{https://eel.is/c++draft/expr.prim.grammar}{{[}expr.prim.grammar{]}}}\hyperref[expr.prim.grammar]{}}{7.5.1 Grammar}}\label{expr.prim.grammar}
+\addcontentsline{toc}{paragraph}{7.5.1 Grammar\headingtag{
+\href{https://eel.is/c++draft/expr.prim.grammar}{{[}expr.prim.grammar{]}}}{}}
+
+\subparagraph*{\texorpdfstring{6.8.4 Lifetime\headingtag{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}}\hyperref[basic.life-3]{}}{6.8.4 Lifetime}}\label{basic.life-3}
+\addcontentsline{toc}{subparagraph}{6.8.4 Lifetime\headingtag{\href{https://eel.is/c++draft/basic.life}{{[}basic.life{]}}}{}}
+
+Explicit stable name tags align at the right edge, including fourth- and
+fifth-level headings. The table of contents omits these tags.
 
 \section{\texorpdfstring{Override stable name
 links\hyperref[override-stable-name-links]{}}{Override stable name links}}\label{override-stable-name-links}

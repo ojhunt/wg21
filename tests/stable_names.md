@@ -9,15 +9,14 @@ author:
   - name: Test Author
     email: <test@example.com>
 toc: true
-toc-depth: 2
+toc-depth: 5
 ---
 
 # Stable Names
 
 Stable names are written as `[basic.life]{.sref}`, and render as [basic.life]{.sref}.
 
-- Add the `-` or `.unnumbered` class to omit the section number.
-- Add the `.title` class to add the section title.
+Add `-` to omit the section number.
 
 Examples:
 
@@ -28,15 +27,64 @@ Examples:
 | `[basic.life]/2.1`{.default}                | [basic.life]/2.1                |
 | `[basic.life]{.sref}`{.default}             | [basic.life]{.sref}             |
 | `[basic.life]{.sref}/1`{.default}           | [basic.life]{.sref}/1           |
-| `[basic.life]{.sref .title}`{.default}      | [basic.life]{.sref .title}      |
-| `[basic.life]{.sref .title}/1`{.default}    | [basic.life]{.sref .title}/1    |
 
 Also supported:
 
 | Markdown Source                             | Rendered Output                 |
 | ------------------------------------------- | ------------------------------- |
 | `[basic.life#1]{.sref}`{.default}           | [basic.life#1]{.sref}           |
-| `[basic.life]{- .sref .title}`{.default}    | [basic.life]{- .sref .title}    |
+| `[basic.life]{- .sref}`{.default}          | [basic.life]{- .sref}          |
+
+# Stable Names in Headings
+
+## [basic.life]
+
+Implicit stable name links stay inline outside wording.
+
+## [basic.scope.block]{.sref} {-}
+
+Explicit stable name tags move to the right while keeping the number
+and title on the left.
+
+## Wording for [basic.scope.block]{.sref} {- #reference-heading}
+
+References within a longer heading also put their tags on the right.
+
+::: wording
+
+## [basic.scope] {- .unlisted}
+
+Implicit stable name links stay inline, even in wording headings.
+Inline references such as [basic.life]{.sref} stay inline too.
+
+## [basic.life]{- .sref}
+
+Omitting the reference's section number retains automatic heading numbering
+and keeps the tag on the right.
+
+::: add
+
+### [[basic.life]{.sref}]{.add} {- .unlisted}
+
+References wrapped in `.add` retain their underline and right-aligned tags.
+
+:::
+:::
+
+::: wording
+
+## [expr]{.sref} {-}
+
+### [expr.prim]{.sref} {-}
+
+#### [expr.prim.grammar]{.sref} {-}
+
+##### [basic.life]{.sref} {-}
+
+Explicit stable name tags align at the right edge, including fourth- and
+fifth-level headings. The table of contents omits these tags.
+
+:::
 
 # Override stable name links
 

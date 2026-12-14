@@ -122,6 +122,7 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareRobustCommand{\headingtag}[1]{\texorpdfstring{\hfill#1}{}}
 % Keep the class's formatting, replacing run-in spacing with block spacing.
 \usepackage{etoolbox}
 \patchcmd{\oldparagraph}{-1em}{1.5ex plus .2ex}{\let\paragraph\oldparagraph}{}
@@ -211,6 +212,7 @@ Author\\&<\href{mailto:test@example.com}{\nolinkurl{test@example.com}}>\\}
 \hypersetup{linkcolor=black}
 \setcounter{tocdepth}{3}
 \hypertarget{toctitle}{\label{toctitle}}
+\renewcommand{\headingtag}[1]{}
 \tableofcontents
 }
 \section*{\texorpdfstring{Revision
@@ -281,18 +283,40 @@ Numbering\hyperref[disabled-numbering]{}}{Disabled Numbering}}\label{disabled-nu
 
 This heading should not show a section number.
 
+\protect\phantomsection\label{grouped-headings}
+\subsection{\texorpdfstring{Headings in
+Divs\hyperref[headings-in-divs]{}}{Headings in Divs}}\label{headings-in-divs}
+
+Headings inside a wording block appear in the table of contents.
+
+\subsubsection{\texorpdfstring{Nested Div
+Heading\hyperref[nested-div-heading]{}}{Nested Div Heading}}\label{nested-div-heading}
+
+Nested Divs preserve heading numbering and table-of-contents links.
+
+\subsubsection*{\texorpdfstring{Unlisted Div
+Heading\hyperref[unlisted-div-heading]{}}{Unlisted Div Heading}}\label{unlisted-div-heading}
+
+An unlisted heading stays out of the table of contents even inside a
+Div.
+
+\subsection{\texorpdfstring{After
+Divs\hyperref[after-divs]{}}{After Divs}}\label{after-divs}
+
+Heading numbering continues after the wording block.
+
 \subsection*{\texorpdfstring{Unlisted
 Heading\hyperref[unlisted-heading]{}}{Unlisted Heading}}\label{unlisted-heading}
 
 This heading should not show a section number and should be absent from
 the TOC.
 
-\subsubsection*{\texorpdfstring{{4.1.1 General
-\href{https://eel.is/c++draft/intro.compliance.general}{{[}intro.compliance.general{]}}}\hyperref[intro.compliance.general]{}}{4.1.1 General {[}intro.compliance.general{]}}}\label{intro.compliance.general}
-\addcontentsline{toc}{subsubsection}{{4.1.1 General
-{{[}intro.compliance.general{]}}}{}}
+\subsubsection*{\texorpdfstring{4.1.1 General\headingtag{
+\href{https://eel.is/c++draft/intro.compliance.general}{{[}intro.compliance.general{]}}}\hyperref[intro.compliance.general]{}}{4.1.1 General}}\label{intro.compliance.general}
+\addcontentsline{toc}{subsubsection}{4.1.1 General\headingtag{
+\href{https://eel.is/c++draft/intro.compliance.general}{{[}intro.compliance.general{]}}}{}}
 
-This heading checks stable-name references in an unnumbered section
+This heading checks stable name references in an unnumbered section
 heading.
 
 \end{document}

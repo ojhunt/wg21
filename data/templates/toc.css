@@ -2,6 +2,7 @@
    block becomes a fixed sidebar on the right, scrollspy-highlighted and
    unfolded along the path to the current section (see toc.js).
    On narrow viewports it becomes a fixed title bar and modal outline. */
+
 :root {
   --toc-width: 19rem;
   --toc-right: clamp(1rem, 2vw, 2.5rem);

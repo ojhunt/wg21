@@ -122,6 +122,7 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareRobustCommand{\headingtag}[1]{\texorpdfstring{\hfill#1}{}}
 % Keep the class's formatting, replacing run-in spacing with block spacing.
 \usepackage{etoolbox}
 \patchcmd{\oldparagraph}{-1em}{1.5ex plus .2ex}{\let\paragraph\oldparagraph}{}
@@ -210,6 +211,7 @@ Reply-to:   \@author
 \hypersetup{linkcolor=black}
 \setcounter{tocdepth}{3}
 \hypertarget{toctitle}{\label{toctitle}}
+\renewcommand{\headingtag}[1]{}
 \tableofcontents
 }
 \section{\texorpdfstring{Introduction\hyperref[introduction]{}}{Introduction}}\label{introduction}

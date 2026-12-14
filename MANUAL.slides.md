@@ -457,9 +457,12 @@ auto result = values
 [Stable names] link to the working draft. [Citations] are linked and collected
 into a *References* slide.
 
+Use an explicit `.sref` reference in a [heading][Stable Name References in Headings]
+to include its section number and title, with the stable name tag at the right edge.
+
 ::: {.render .slide}
 ``````
-## Committee References
+## [basic.life]{.sref} {-}
 
 - Modify [basic.life] as follows.
 - See [@P2688R6] for an example.
@@ -481,6 +484,7 @@ into a *References* slide.
 [Embedded Markdown]: https://mpark.github.io/wg21/MANUAL.html#embedded-markdown
 [Comparison Tables]: https://mpark.github.io/wg21/MANUAL.html#comparison-tables
 [Stable names]: https://mpark.github.io/wg21/MANUAL.html#stable-names
+[Stable Name References in Headings]: https://mpark.github.io/wg21/MANUAL.html#stable-name-references-in-headings
 [Citations]: https://mpark.github.io/wg21/MANUAL.html#citations
 [Line Numbers & Highlights]: https://revealjs.com/code/#line-numbers-highlights
 [Step-by-step Highlights]: https://revealjs.com/code/#step-by-step-highlights

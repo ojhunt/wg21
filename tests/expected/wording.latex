@@ -122,6 +122,7 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareRobustCommand{\headingtag}[1]{\texorpdfstring{\hfill#1}{}}
 % Keep the class's formatting, replacing run-in spacing with block spacing.
 \usepackage{etoolbox}
 \patchcmd{\oldparagraph}{-1em}{1.5ex plus .2ex}{\let\paragraph\oldparagraph}{}
@@ -211,15 +212,16 @@ Author\\&<\href{mailto:test@example.com}{\nolinkurl{test@example.com}}>\\}
 \hypersetup{linkcolor=black}
 \setcounter{tocdepth}{2}
 \hypertarget{toctitle}{\label{toctitle}}
+\renewcommand{\headingtag}[1]{}
 \tableofcontents
 }
 \section{\texorpdfstring{Wording
 Blocks\hyperref[wording-blocks]{}}{Wording Blocks}}\label{wording-blocks}
 
-\subsection*{\texorpdfstring{{4.1.1 General
-\href{https://eel.is/c++draft/intro.compliance.general}{{[}intro.compliance.general{]}}}\hyperref[intro.compliance.general]{}}{4.1.1 General {[}intro.compliance.general{]}}}\label{intro.compliance.general}
-\addcontentsline{toc}{subsection}{{4.1.1 General
-{{[}intro.compliance.general{]}}}{}}
+\subsection*{\texorpdfstring{4.1.1 General\headingtag{
+\href{https://eel.is/c++draft/intro.compliance.general}{{[}intro.compliance.general{]}}}\hyperref[intro.compliance.general]{}}{4.1.1 General}}\label{intro.compliance.general}
+\addcontentsline{toc}{subsection}{4.1.1 General\headingtag{
+\href{https://eel.is/c++draft/intro.compliance.general}{{[}intro.compliance.general{]}}}{}}
 
 \pnum{1} The set of \emph{diagnosable rules} consists of all syntactic
 and semantic rules in this document except for those rules containing an
@@ -283,10 +285,8 @@ partial definitions. Private members are not specified, but each
 implementation shall supply them to complete the definitions according
 to the description in the library Clauses.
 
-\subsection*{\texorpdfstring{{15.9 Diagnostic directives
-\href{https://eel.is/c++draft/cpp.error}{{[}cpp.error{]}}}\hyperref[cpp.error]{}}{15.9 Diagnostic directives {[}cpp.error{]}}}\label{cpp.error}
-\addcontentsline{toc}{subsection}{{15.9 Diagnostic directives
-{{[}cpp.error{]}}}{}}
+\subsection*{\texorpdfstring{15.9 Diagnostic directives\headingtag{\href{https://eel.is/c++draft/cpp.error}{{[}cpp.error{]}}}\hyperref[cpp.error]{}}{15.9 Diagnostic directives}}\label{cpp.error}
+\addcontentsline{toc}{subsection}{15.9 Diagnostic directives\headingtag{\href{https://eel.is/c++draft/cpp.error}{{[}cpp.error{]}}}{}}
 
 \pnum{1} A preprocessing directive of the form
 

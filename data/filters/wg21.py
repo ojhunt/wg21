@@ -319,9 +319,8 @@ def sref(elem, doc):
         pnum, elem.next.text = match.groups()
         target = f'{name}#{pnum}'
 
-    link = pf.Link(
-        pf.Str(f'[{name}]' + (f'/{pnum}' if pnum else '')),
-        url=f'https://eel.is/c++draft/{target}')
+    label = pf.Str(f'[{name}]' + (f'/{pnum}' if pnum else ''))
+    link = pf.Link(label, url=f'https://eel.is/c++draft/{target}')
     info = srefs.get(name)
     if info is None:
         pf.debug(f"""[WARNING] mpark/wg21: stable name {name} not found.
@@ -330,18 +329,25 @@ def sref(elem, doc):
 
     number, title = info
     link.title = f'{number} {title}' + (f', paragraph {pnum}' if pnum else '')
+    # Spans request the title and optional number; links render just the tag.
     if isinstance(elem, pf.Link):
         return link
 
-    result = pf.Span()
-    if doc.get_metadata('number-srefs', True) and 'unnumbered' not in elem.classes:
-        result.content.append(pf.Str(number))
-        result.content.append(pf.Space())
-
-    result.content.append(pf.Str(title))
-    result.content.append(pf.Space())
-    result.content.append(link)
-    return result
+    prefix = title
+    if number and doc.get_metadata('number-srefs', True) and 'unnumbered' not in elem.classes:
+        prefix = f'{number} {title}' if title else number
+    if 'abbr_ref' in elem.classes and prefix:
+        if doc.format == 'latex':
+            # Raw tags stay out of PDF bookmarks; the template suppresses them
+            # while typesetting the TOC.
+            text = pf.convert_text(
+                pf.Doc(pf.Plain(pf.Space(), link), api_version=doc.api_version),
+                input_format='panflute', output_format='latex').rstrip()
+            tag = pf.RawInline(r'\headingtag{' + text + '}', 'latex')
+        else:
+            tag = pf.Span(pf.Space(), link, classes=['abbr_ref'])
+        return [pf.Str(prefix), tag]
+    return pf.Span(pf.Str(prefix), pf.Space(), link) if prefix else link
 
 def wording(elem, doc):
     if not (isinstance(elem, pf.Div) and 'wording' in elem.classes):
@@ -755,7 +761,16 @@ def cmptable(table, doc):
         **kwargs)
 
 def header(elem, doc):
-    if doc.format == 'revealjs' or not isinstance(elem, pf.Header):
+    if not isinstance(elem, pf.Header):
+        return None
+
+    # Mark explicit references before formatting, including through inline wrappers.
+    def heading_sref(elem, _):
+        if isinstance(elem, pf.Span) and 'sref' in elem.classes:
+            elem.classes.append('abbr_ref')
+    elem.walk(heading_sref)
+
+    if doc.format == 'revealjs':
         return None
 
     if elem.identifier == 'bibliography':
@@ -917,7 +932,7 @@ def not_proposed(elem, doc):
         elem,
         pf.RawBlock(r'\end{notproposed}', 'latex'))
 
-# WG21 formatting shared by documents and presentations.
+# WG21 formatting shared by documents and slides.
 formatting = [
     sref,
     diff,
