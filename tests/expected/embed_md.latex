@@ -285,6 +285,18 @@ Underscore\hyperref[emphasis-with-a-leading-underscore]{}}{Emphasis with a Leadi
 \end{Highlighting}
 \end{Shaded}
 
+\subsection{\texorpdfstring{Links in
+Code\hyperref[links-in-code]{}}{Links in Code}}\label{links-in-code}
+
+Inline code can link to a heading:
+\VERB|\CommentTok{// See \hyperref[\detokenize{embedded-markdown}]{the code examples}.}|.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// See \hyperref[\detokenize{embedded-markdown}]{the code examples}.}
+\end{Highlighting}
+\end{Shaded}
+
 \subsection{\texorpdfstring{Strikeout in
 Code\hyperref[strikeout-in-code]{}}{Strikeout in Code}}\label{strikeout-in-code}
 

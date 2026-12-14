@@ -72,6 +72,15 @@ struct $Template$ {
 auto interp = $Template${get_result()};
 ```
 
+## Links in Code
+
+Inline code can link to a heading:
+`// See @[the code examples](#embedded-markdown)@.`{.cpp}.
+
+```cpp
+// See @[the code examples](#embedded-markdown)@.
+```
+
 ## Strikeout in Code
 
 ``// @~~`foo<int>`~~@``{.cpp}

@@ -1061,6 +1061,13 @@ class CodeElems:
                 blocks.append(plain)
             token = cls._compute_unique_placeholder(text for text, _ in fragments)
             text, sep = cls._convert_blocks(blocks, token, doc)
+            if doc.format == 'latex':
+                # FancyVerb makes hyphens active in block and inline code.
+                # Keep link labels literal when embedding these fragments.
+                text = re.sub(
+                    r'\\hyperref\[([^\\\]{}]+)\]',
+                    r'\\hyperref[\\detokenize{\1}]',
+                    text)
             result = text.split(sep)
             assert(len(result) == len(batch))
             converted.extend(result)
