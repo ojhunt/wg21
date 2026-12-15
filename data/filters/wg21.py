@@ -1254,6 +1254,31 @@ def finalize(doc):
     with CodeElems._keyword_defaults(doc) as keyword_defaults:
         CodeElems.run(doc, keyword_defaults)
 
+    def div_to_raw(elem, doc):
+        if not (doc.format == 'html' and isinstance(elem, pf.Div) and
+                any(c in {'wording', 'add', 'rm'} for c in elem.classes)):
+            return None
+
+        # Wording supplies numbering; a bare block needs no output wrapper.
+        if elem.classes == ['wording'] and not (elem.identifier or elem.attributes):
+            return list(elem.content)
+
+        # Preserve styled or attributed wrappers, exposing their headings to the TOC.
+        # Raw wrapper IDs bypass --id-prefix, and --section-divs can cross their
+        # boundaries. Neither option is enabled by the framework defaults.
+        attributes = {}
+        if elem.identifier:
+            attributes['id'] = elem.identifier
+        attributes['class'] = ' '.join(elem.classes)
+        attributes.update(elem.attributes)
+        opening = '<div' + ''.join(
+            f' {name}={quoteattr(value)}' for name, value in attributes.items()) + '>'
+        return [pf.RawBlock(opening, 'html'), *elem.content,
+                pf.RawBlock('</div>', 'html')]
+
+    # Keep native Divs available to the wording and code-formatting passes.
+    doc.walk(div_to_raw)
+
     has_missing_citations = False
     def find_missing_citation(elem, doc):
         nonlocal has_missing_citations

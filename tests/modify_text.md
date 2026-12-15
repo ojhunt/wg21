@@ -56,3 +56,34 @@ before its introduction by a _labeled-statement_.
 |           | a valid weekday, [`setstate(ios::failbit)` is called]{.rm}         |
 |           | [`format_error` is thrown]{.add}.                                  |
 +-----------+--------------------------------------------------------------------+
+
+# Added and Removed Sections
+
+::: {#added-sections .add data-change="addition" title='A "quoted" title & more'}
+
+The addition contains introductory text and multiple headings.
+
+## First Added Section
+
+This paragraph and `added_code` inherit the addition color.
+
+## Second Added Section
+
+The next heading remains inside the same addition.
+
+::: {#removed-sections .rm}
+
+## First Removed Section
+
+This nested removal and `removed_code` inherit the removal color.
+
+## Second Removed Section
+
+The removal also spans multiple headings.
+
+:::
+:::
+
+## After the Changes
+
+This paragraph is outside both colored regions.

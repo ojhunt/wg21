@@ -1588,6 +1588,14 @@ Tests</h2>
 </div>
 <ul>
 <li><a href="#wording-changes" id="toc-wording-changes"><span class="toc-section-number">1</span> Wording Changes</a></li>
+<li><a href="#added-and-removed-sections" id="toc-added-and-removed-sections"><span class="toc-section-number">2</span> Added and Removed Sections</a>
+<ul>
+<li><a href="#first-added-section" id="toc-first-added-section"><span class="toc-section-number">2.1</span> First Added Section</a></li>
+<li><a href="#second-added-section" id="toc-second-added-section"><span class="toc-section-number">2.2</span> Second Added Section</a></li>
+<li><a href="#first-removed-section" id="toc-first-removed-section"><span class="toc-section-number">2.3</span> First Removed Section</a></li>
+<li><a href="#second-removed-section" id="toc-second-removed-section"><span class="toc-section-number">2.4</span> Second Removed Section</a></li>
+<li><a href="#after-the-changes" id="toc-after-the-changes"><span class="toc-section-number">2.5</span> After the Changes</a></li>
+</ul></li>
 </ul>
 </nav>
 <div class="sourceCode" id="cb1"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><em>unspecified</em> <span><span class="rm"><del>foo</del></span><span class="add"><ins>bar</ins></span></span>();</span></code></pre></div>
@@ -1659,6 +1667,26 @@ is thrown</ins></span>.</td>
 </tbody>
 </table>
 </div>
+<h1 data-number="2" id="added-and-removed-sections"><span class="header-section-number">2</span> Added and Removed Sections<a href="#added-and-removed-sections" class="self-link"></a></h1>
+<div id="added-sections" class="add" data-change="addition" title="A &quot;quoted&quot; title &amp; more">
+<p>The addition contains introductory text and multiple headings.</p>
+<h2 data-number="2.1" id="first-added-section"><span class="header-section-number">2.1</span> First Added Section<a href="#first-added-section" class="self-link"></a></h2>
+<p>This paragraph and
+<code class="sourceCode default cpp">added_code</code> inherit the
+addition color.</p>
+<h2 data-number="2.2" id="second-added-section"><span class="header-section-number">2.2</span> Second Added Section<a href="#second-added-section" class="self-link"></a></h2>
+<p>The next heading remains inside the same addition.</p>
+<div id="removed-sections" class="rm">
+<h2 data-number="2.3" id="first-removed-section"><span class="header-section-number">2.3</span> First Removed Section<a href="#first-removed-section" class="self-link"></a></h2>
+<p>This nested removal and
+<code class="sourceCode default cpp">removed_code</code> inherit the
+removal color.</p>
+<h2 data-number="2.4" id="second-removed-section"><span class="header-section-number">2.4</span> Second Removed Section<a href="#second-removed-section" class="self-link"></a></h2>
+<p>The removal also spans multiple headings.</p>
+</div>
+</div>
+<h2 data-number="2.5" id="after-the-changes"><span class="header-section-number">2.5</span> After the Changes<a href="#after-the-changes" class="self-link"></a></h2>
+<p>This paragraph is outside both colored regions.</p>
 </div>
 </div>
 <script>

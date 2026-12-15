@@ -302,4 +302,43 @@ is thrown}}}. \\
 \end{longtable}
 }
 
+\section{\texorpdfstring{Added and Removed
+Sections\hyperref[added-and-removed-sections]{}}{Added and Removed Sections}}\label{added-and-removed-sections}
+
+\protect\phantomsection\label{added-sections}
+{\color[HTML]{006e28}The addition contains introductory text and
+multiple headings.
+
+\subsection{\texorpdfstring{First Added
+Section\hyperref[first-added-section]{}}{First Added Section}}\label{first-added-section}
+
+This paragraph and \VERB|\NormalTok{added\_code}| inherit the addition
+color.
+
+\subsection{\texorpdfstring{Second Added
+Section\hyperref[second-added-section]{}}{Second Added Section}}\label{second-added-section}
+
+The next heading remains inside the same addition.
+
+\protect\phantomsection\label{removed-sections}
+{\color[HTML]{bf0303}
+
+\subsection{\texorpdfstring{First Removed
+Section\hyperref[first-removed-section]{}}{First Removed Section}}\label{first-removed-section}
+
+This nested removal and \VERB|\NormalTok{removed\_code}| inherit the
+removal color.
+
+\subsection{\texorpdfstring{Second Removed
+Section\hyperref[second-removed-section]{}}{Second Removed Section}}\label{second-removed-section}
+
+The removal also spans multiple headings.}
+
+}
+
+\subsection{\texorpdfstring{After the
+Changes\hyperref[after-the-changes]{}}{After the Changes}}\label{after-the-changes}
+
+This paragraph is outside both colored regions.
+
 \end{document}
