@@ -1570,6 +1570,7 @@ The table of contents and PDF bookmarks omit the stable name tag.
 Put `-` on the reference instead to omit its section number and use automatic
 heading numbering:
 
+::: render
 ```{=markdown}
 +----------------------------------------------------------+----------------------------------------------------------+
 | Markdown Source                                          | Rendered Output                                          |
@@ -1579,6 +1580,7 @@ heading numbering:
 | ```                                                      |                                                          |
 +----------------------------------------------------------+----------------------------------------------------------+
 ```
+:::
 
 ### Paragraph Link
 
