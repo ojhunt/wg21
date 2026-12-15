@@ -4,6 +4,7 @@ no_document_output := $(OUTDIR)/no-document.slides.html
 title_preview_markdown := $(OUTDIR)/title-preview.render.md
 title_preview_output := $(OUTDIR)/title-preview.html
 
+-include ../../local.mk
 include ../../flat.mk
 
 .PHONY: check
